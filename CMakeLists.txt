@@ -6,7 +6,7 @@ set(CMAKE_CXX_FLAGS "-fPIC")
 
 set(CMAKE_INCLUDE_CURRENT_DIR ON)
 
-SET(AppVersion 0.3.0)
+SET(AppVersion 0.4.0)
 SET(XDataPlayer_Version ${PROJECT_NAME}_${AppVersion})
 
 # 默认输出debug版
@@ -35,6 +35,9 @@ link_directories(${CMAKE_CURRENT_SOURCE_DIR}/../XAPI/YAML-CPP/0.9.0/lib)
 
 # SHMServer
 include_directories(${CMAKE_CURRENT_SOURCE_DIR}/../SHMServer/)
+
+# parallel_hashmap
+include_directories(${CMAKE_CURRENT_SOURCE_DIR}/../XAPI/parallel_hashmap/)
 
 set(SOURCES main.cpp 
             HPPackClient.cpp 

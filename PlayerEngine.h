@@ -4,7 +4,7 @@
 #include <list>
 #include <vector>
 #include <mutex>
-#include <unordered_map>
+#include "phmap.h"
 #include "HPPackClient.h"
 #include "YMLConfig.hpp"
 #include "Util.hpp"
@@ -29,9 +29,9 @@ private:
     Utils::XDataPlayerConfig m_XDataPlayerConfig;
     std::thread* m_pWorkThread;
     Message::PackMessage m_MarketDataMessage;
-    std::unordered_map<std::string, MarketData::TFutureMarketData> m_LastMarketDataMap;
+    phmap::flat_hash_map<std::string, MarketData::TFutureMarketData> m_LastMarketDataMap;
     std::vector<Utils::TickerProperty> m_TickerPropertyVec;
-    std::unordered_map<std::string, int> m_TickerIndexMap;
+    phmap::flat_hash_map<std::string, int> m_TickerIndexMap;
     PubServer* m_PubServer;
 };
 
